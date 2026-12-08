@@ -9,6 +9,7 @@ const links = [
   { label: 'Características', href: '#caracteristicas' },
   { label: 'Plataforma', href: '#plataforma' },
   { label: 'Modelos', href: '#modelos' },
+  { label: 'Precio', href: '#precio' },
   { label: 'Resultados', href: '#resultados' },
   { label: 'Preguntas', href: '#faq' },
 ]

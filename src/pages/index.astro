@@ -10,6 +10,7 @@ import { BusinessModels } from "../components/BusinessModels";
 import { DemoTour } from "../components/DemoTour";
 import { ClientsCarousel } from "../components/ClientsCarousel";
 import { Stats } from "../components/Stats";
+import { Pricing } from "../components/Pricing";
 import { Faq } from "../components/Faq";
 import { Cta } from "../components/Cta";
 import { Footer } from "../components/Footer";
@@ -18,7 +19,7 @@ import { faqData } from "../data/faq";
 
 <BaseLayout
   title="Gymple. El software que automatiza tu gimnasio."
-  description="Sistema de gestión para centros de entrenamiento: control de clientes, membresías, asistencia y finanzas. Hecho en Argentina, fácil de usar, en la nube."
+  description="Software para gimnasios en Argentina: gestión completa con IA para rutinas y recordatorios por WhatsApp y email. Plan único de $25.000 ARS/mes, todo incluido."
   keywords="software para gimnasios Argentina, sistema de gestión gimnasios, programa para administrar gimnasios, control de clientes gimnasio, software fácil de usar, gestión centros de entrenamiento, membresías y finanzas, sistema en la nube Argentina, software barato para gimnasios, administración gimnasios moderna"
   faqSchema={faqData}
 >
@@ -33,6 +34,7 @@ import { faqData } from "../data/faq";
     <DemoTour client:load />
     <ClientsCarousel client:load />
     <Stats client:load />
+    <Pricing client:load />
     <Faq client:load />
     <Cta client:load />
     <Footer />

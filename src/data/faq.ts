@@ -14,7 +14,7 @@ export const faqData: FaqItem[] = [
   },
   {
     question: '¿Cuánto cuesta un software para gimnasios?',
-    answer: 'Gymple ofrece 14 días de prueba gratis. Luego, si el uso realmente te beneficia en el control de tu gimnasio, el precio es mensual.',
+    answer: 'Gymple ofrece 14 días de prueba gratis. Después, el plan único cuesta $25.000 ARS por mes, todo incluido: alumnos y sedes ilimitados, agentes de IA para rutinas y ejercicios, y recordatorios por WhatsApp y email.',
   },
   {
     question: '¿Puedo importar mis datos actuales de Excel?',
