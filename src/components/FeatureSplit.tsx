@@ -7,8 +7,8 @@ import { cn } from '@/lib/utils'
 const IMAGE_DIMS: Record<string, { width: number; height: number }> = {
   '/hero1.webp': { width: 1024, height: 1536 },
   '/hero2.webp': { width: 1024, height: 1536 },
-  '/demo-dashboard.png': { width: 1366, height: 2048 },
-  '/demo-dashboard-hero.png': { width: 1366, height: 900 },
+  '/demo-dashboard.webp': { width: 1366, height: 2048 },
+  '/demo-dashboard-hero.webp': { width: 1366, height: 900 },
 }
 
 export type FeatureSplitProps = {

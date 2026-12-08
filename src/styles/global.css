@@ -18,6 +18,15 @@
   font-display: swap;
 }
 
+/* ── Plus Jakarta Sans (self-hosted, variable, latin) ── */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2') format('woff2');
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
   --font-heading: 'Plus Jakarta Sans', 'Geist Variable', sans-serif;
   --font-sans: 'Geist Variable', 'Geist Fallback', sans-serif;

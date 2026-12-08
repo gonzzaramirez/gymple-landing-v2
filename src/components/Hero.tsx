@@ -88,7 +88,7 @@ export function Hero() {
             className="relative"
           >
             <BrowserFrame
-              src="/demo-dashboard-hero.png"
+              src="/demo-dashboard-hero.webp"
               alt="Panel de Gymple con socios, cuotas y flujo de caja del demo real"
               url="demo.gymple.online/dashboard"
               eager

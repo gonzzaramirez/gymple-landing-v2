@@ -8,7 +8,7 @@ export function PlatformSection() {
         eyebrow="Control total"
         title="Tu negocio en una sola pantalla"
         description="Planes flexibles, precios congelados, convenios corporativos, rutinas digitales. Todo lo que pasa en tu gimnasio, ordenado y a un clic."
-        image="/demo-dashboard.png"
+        image="/demo-dashboard.webp"
         imageAlt="Dashboard real de Gymple con flujo de caja, cuotas al día, vencidas y asistencias"
         bullets={[
           { icon: CalendarCheck, text: 'Planes a medida: mensuales, trimestrales, personalizados' },

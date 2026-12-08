@@ -16,7 +16,7 @@ const {
   title = "Gymple — El software que automatiza tu gimnasio",
   description = "Sistema de gestión para centros de entrenamiento: control de clientes, membresías, asistencia y finanzas. Hecho en Argentina, fácil de usar, en la nube.",
   keywords = "software para gimnasios Argentina, sistema de gestión gimnasios, programa para administrar gimnasios, control de clientes gimnasio, software fácil de usar, gestión centros de entrenamiento, membresías y finanzas, sistema en la nube Argentina, software barato para gimnasios, administración gimnasios moderna",
-  ogImage = "/hero.webp",
+  ogImage = "/og-image.jpg",
   robots = "index, follow",
   faqSchema = [],
 } = Astro.props;
@@ -36,9 +36,9 @@ const softwareSchema = {
   description: "Software de gestión para gimnasios y centros de entrenamiento: control de clientes, membresías, asistencia y finanzas en la nube.",
   offers: {
     "@type": "Offer",
-    price: "0",
+    price: "25000",
     priceCurrency: "ARS",
-    description: "14 días de prueba gratis",
+    description: "Plan único mensual, todo incluido: agentes de IA para rutinas y ejercicios, recordatorios por WhatsApp y email, alumnos y sedes ilimitados.",
   },
 };
 
@@ -112,8 +112,6 @@ const faqJsonLd =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(ogImage, SITE_URL).toString()} />
-    <meta property="og:image:width" content="1536" />
-    <meta property="og:image:height" content="1024" />
     <meta property="og:image:alt" content="Gymple — software de gestión para gimnasios" />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content="Gymple" />
@@ -126,13 +124,9 @@ const faqJsonLd =
     <meta name="twitter:image" content={new URL(ogImage, SITE_URL).toString()} />
     <meta name="twitter:image:alt" content="Gymple — software de gestión para gimnasios" />
 
-    <!-- Fonts: Plus Jakarta Sans via Google CDN -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-    />
+    <!-- Fonts: Geist y Plus Jakarta Sans self-hosted (global.css) -->
+    <link rel="preload" href="/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    {isHome && <link rel="preload" as="image" href="/demo-dashboard-hero.webp" fetchpriority="high" />}
 
     <!-- Theme color -->
     <meta name="theme-color" content="#16432b" />

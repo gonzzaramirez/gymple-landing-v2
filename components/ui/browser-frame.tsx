@@ -59,6 +59,7 @@ export function BrowserFrame({
             width={width}
             height={height}
             loading={eager ? 'eager' : 'lazy'}
+            {...(eager ? { fetchpriority: 'high' } : {})}
             decoding="async"
             className={cn('h-auto w-full object-cover object-top', imgClassName)}
           />
