@@ -122,6 +122,35 @@
       transparent 7px
     );
   }
+
+  /* Marquesinas en CSS: corren en el compositor, no en el main thread. */
+  @keyframes marquee-x {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee-x 22s linear infinite;
+  }
+
+  .animate-clients {
+    animation: marquee-x 28s linear infinite;
+  }
+
+  .animate-clients:hover {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee,
+    .animate-clients {
+      animation: none;
+    }
+  }
 }
 
 .text-balance {

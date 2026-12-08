@@ -16,27 +16,31 @@ export function Hero() {
   const parallaxRef = useRef<HTMLDivElement>(null)
 
   useGSAP(() => {
-    // scroll parallax
-    if (parallaxRef.current) {
-      gsap.to(parallaxRef.current, {
-        yPercent: -12,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: parallaxRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
-      })
-    }
+    // Parallax solo en desktop con puntero fino: en mobile cuesta frames y casi no se nota.
+    const canAnimate =
+      window.matchMedia('(min-width: 768px) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!canAnimate || !parallaxRef.current) return
+
+    gsap.to(parallaxRef.current, {
+      yPercent: -12,
+      ease: 'none',
+      force3D: true,
+      scrollTrigger: {
+        trigger: parallaxRef.current,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+      },
+    })
   })
 
   return (
     <section id="top" className="px-4 pt-24 md:pt-28">
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-primary px-6 py-12 text-primary-foreground md:px-14 md:py-16">
         {/* glow */}
-        <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-accent/30 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -left-24 size-96 rounded-full bg-[oklch(0.55_0.12_150/0.4)] blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-[radial-gradient(closest-side,var(--color-accent),transparent)] opacity-30" />
+        <div className="pointer-events-none absolute -bottom-32 -left-24 size-96 rounded-full bg-[radial-gradient(closest-side,var(--color-accent),transparent)] opacity-15" />
         <div className="bg-grain pointer-events-none absolute inset-0 opacity-40" />
 
         <div className="relative grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
@@ -85,7 +89,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.8, ease, delay: 0.2 }}
-            className="relative"
+            className="relative will-change-transform"
           >
             <BrowserFrame
               src="/demo-dashboard-hero.webp"
@@ -109,7 +113,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease, delay: 0.7 }}
-              className="absolute -top-4 right-4 rounded-2xl bg-primary-foreground/95 px-4 py-2 text-primary shadow-xl backdrop-blur"
+              className="absolute -top-4 right-4 rounded-2xl bg-primary-foreground/95 px-4 py-2 text-primary shadow-xl"
             >
               <p className="text-[11px] font-semibold uppercase tracking-wide opacity-70">Neto mes</p>
               <p className="text-lg font-extrabold tabular-nums">$80k</p>
@@ -118,7 +122,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease, delay: 0.8 }}
-              className="absolute -left-3 top-1/2 hidden -translate-y-1/2 rounded-2xl bg-primary-foreground/95 px-4 py-2 text-primary shadow-xl backdrop-blur sm:block"
+              className="absolute -left-3 top-1/2 hidden -translate-y-1/2 rounded-2xl bg-primary-foreground/95 px-4 py-2 text-primary shadow-xl sm:block"
             >
               <p className="text-[11px] font-semibold uppercase tracking-wide opacity-70">Cuotas al día</p>
               <p className="text-lg font-extrabold tabular-nums">+6 ✓</p>

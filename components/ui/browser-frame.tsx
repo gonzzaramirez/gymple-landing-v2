@@ -31,7 +31,7 @@ export function BrowserFrame({
     <div className={cn('relative', className)}>
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-accent/25 via-accent/10 to-transparent blur-2xl"
+        className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-[radial-gradient(closest-side,var(--color-accent),transparent)] opacity-25"
       />
       <div className="relative overflow-hidden rounded-2xl bg-card shadow-2xl shadow-black/20 ring-1 ring-border">
         <div className="flex items-center gap-3 border-b border-border bg-muted/60 px-4 py-2.5">

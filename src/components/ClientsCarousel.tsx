@@ -1,8 +1,5 @@
 'use client'
 
-import { useRef } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
 import { Reveal } from '@/components/ui/reveal'
 
 const clients = [
@@ -28,34 +25,6 @@ function igUrl(handle: string) {
 }
 
 export function ClientsCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null)
-
-  useGSAP(
-    () => {
-      const track = trackRef.current
-      if (!track) return
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-      const tween = gsap.to(track, {
-        xPercent: -50,
-        ease: 'none',
-        duration: 28,
-        repeat: -1,
-      })
-
-      const onEnter = () => gsap.to(tween, { timeScale: 0, duration: 0.5 })
-      const onLeave = () => gsap.to(tween, { timeScale: 1, duration: 0.5 })
-      track.addEventListener('mouseenter', onEnter)
-      track.addEventListener('mouseleave', onLeave)
-
-      return () => {
-        track.removeEventListener('mouseenter', onEnter)
-        track.removeEventListener('mouseleave', onLeave)
-      }
-    },
-    { scope: trackRef },
-  )
-
   const loop = [...clients, ...clients]
 
   return (
@@ -76,7 +45,7 @@ export function ClientsCarousel() {
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-background to-transparent md:w-32" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-background to-transparent md:w-32" />
 
-        <div ref={trackRef} className="flex w-max gap-4 px-2">
+        <div className="animate-clients flex w-max gap-4 px-2">
           {loop.map((c, i) => (
             <a
               key={`${c.name}-${i}`}

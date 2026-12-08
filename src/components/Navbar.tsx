@@ -31,7 +31,7 @@ export function Navbar() {
         className={cn(
           'flex w-full max-w-5xl items-center justify-between rounded-full px-3 py-2 transition-all duration-300',
           scrolled
-            ? 'bg-card/80 shadow-lg shadow-black/5 ring-1 ring-border backdrop-blur-md'
+            ? 'bg-card/95 shadow-lg shadow-black/5 ring-1 ring-border'
             : 'bg-transparent',
         )}
       >

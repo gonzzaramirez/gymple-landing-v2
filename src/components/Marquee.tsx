@@ -1,7 +1,3 @@
-'use client'
-
-import { motion, useReducedMotion } from 'motion/react'
-
 const phrases = [
   'Sin Excel',
   'Clientes siempre al día',
@@ -11,15 +7,10 @@ const phrases = [
 ]
 
 export function Marquee() {
-  const reduceMotion = useReducedMotion()
   const items = [...phrases, ...phrases]
   return (
     <section aria-hidden className="overflow-hidden py-10">
-      <motion.div
-        className="flex w-max gap-6"
-        animate={reduceMotion ? undefined : { x: ['0%', '-50%'] }}
-        transition={{ duration: 22, ease: 'linear', repeat: Infinity }}
-      >
+      <div className="animate-marquee flex w-max gap-6">
         {items.map((p, i) => (
           <span
             key={i}
@@ -29,7 +20,7 @@ export function Marquee() {
             <span className="text-accent">/</span>
           </span>
         ))}
-      </motion.div>
+      </div>
     </section>
   )
 }

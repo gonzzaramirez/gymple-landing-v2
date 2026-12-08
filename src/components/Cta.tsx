@@ -6,7 +6,7 @@ export function Cta() {
   return (
     <section id="contacto" className="px-4 py-10 md:py-16">
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-primary px-6 py-12 text-center text-primary-foreground md:px-14 md:py-16">
-        <div className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-accent/25 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-[radial-gradient(closest-side,var(--color-accent),transparent)] opacity-25" />
         <div className="bg-grain pointer-events-none absolute inset-0 opacity-40" />
 
         <div className="relative mx-auto max-w-2xl">
